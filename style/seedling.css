@@ -67,20 +67,6 @@ body.reel {
   background: var(--jade);
 }
 
-.moment pre del,
-.moment pre ins {
-  display: block;
-  text-decoration: none;
-}
-
-.moment pre del {
-  color: var(--muted);
-}
-
-.moment pre ins {
-  color: var(--jade-bright);
-}
-
 /* 25 requests against 10 units. */
 .race {
   margin: 28px 0 0;
@@ -143,45 +129,6 @@ body.reel {
 
 @keyframes arrive {
   from { opacity: 0.15; transform: translateY(10px); }
-}
-
-.flow,
-.gate {
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-}
-
-.flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.flow li {
-  display: grid;
-  flex: 1 1 9rem;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--seam);
-  border-top: 2px solid var(--jade);
-  background: #090b0a;
-}
-
-.flow span {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.gate li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--seam);
-}
-
-.gate li::before {
-  content: '✔';
-  margin-right: 12px;
-  color: var(--jade);
 }
 
 @media (max-width: 900px) {
