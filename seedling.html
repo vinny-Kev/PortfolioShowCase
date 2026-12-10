@@ -25,7 +25,7 @@
       <span class="section-index">Highlight reel</span>
       <h1>Seedling</h1>
       <p class="eyebrow">A multi-tenant inventory backend, cut from Bean so you can read it.</p>
-      <p class="hero-bio">Four moments that show how I engineer: what stays correct when requests collide, what keeps one organization out of another, a bug caught before release, and how a change gets to <code>main</code>.</p>
+      <p class="hero-bio">Four parts worth reading: what stays correct when requests collide, what keeps one organization out of another, a bug caught in review, and how a change gets to <code>main</code>. I set the scope and the engineering rules; coding agents wrote most of the new code.</p>
       <p class="reel__facts">Node.js · Express 5 · PostgreSQL · MIT · not deployed</p>
       <div class="contact-actions">
         <a class="button-link" href="https://github.com/vinny-Kev/seedling" target="_blank" rel="noreferrer">Read the code on GitHub</a>
@@ -38,7 +38,7 @@
         <span class="section-index">01 — Concurrency</span>
         <h2 id="m1">10 units. 25 buyers.</h2>
         <p>Every stock movement locks the product's balance row first, so requests for one product queue and each sees what the last one left. A test fires 25 stock-outs at 10 units: exactly 10 succeed.</p>
-        <p>Remove the lock and that test fails. I checked.</p>
+        <p>Remove the lock and that test fails.</p>
         <figure class="race">
           <div class="race__grid" role="img" aria-label="25 requests: 10 succeed and 15 are refused for insufficient stock">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -127,9 +127,9 @@ CONSTRAINT fk_products_category
     <section class="portfolio-section moment" aria-labelledby="m3">
       <div class="moment__story">
         <span class="section-index">03 — Review</span>
-        <h2 id="m3">The history was lying.</h2>
+        <h2 id="m3">A bug in the history.</h2>
         <p>Balances were right, but under concurrency the movement history could list entries out of order. <code>now()</code> is when a transaction starts, not when it gets the lock.</p>
-        <p>A review pass by a second coding agent found it. I added the test, watched it fail, then ordered by ID, which is assigned under the lock.</p>
+        <p>A review pass by a second coding agent found it. The fix orders by ID, which is assigned under the lock, and came with a test that failed before it.</p>
       </div>
       <div class="moment__proof">
         <pre tabindex="0" aria-label="The one-line fix"><code><del>- ORDER BY m.created_at DESC, m.id DESC</del>
@@ -141,9 +141,9 @@ CONSTRAINT fk_products_category
     <section class="portfolio-section moment" aria-labelledby="m4">
       <div class="moment__story">
         <span class="section-index">04 — Shipping and collaboration</span>
-        <h2 id="m4">Nothing walks into main.</h2>
-        <p>Work goes from my branch into <code>main-staging</code>, then into <code>main</code>. The shared branches are protected, and a change needs a pull request plus three passing checks.</p>
-        <p>The history is a filtered slice of Bean, with original authors and dates. Collaboration in it is small and real: Faith Gasmen wrote an early inventory update endpoint, and the guard that stops development touching a remote database started as their change in Bean.</p>
+        <h2 id="m4">From branch to main.</h2>
+        <p>Work goes from my branch into <code>main-staging</code>, then into <code>main</code>. The shared branches are protected, and a change needs a pull request plus three passing checks. With one maintainer, no review approval is required.</p>
+        <p>The history is a filtered slice of Bean, with original authors and dates. Collaboration in it is small: Faith Gasmen wrote an early inventory update endpoint, and the guard that stops development touching a remote database started as their change in Bean.</p>
       </div>
       <div class="moment__proof">
         <ol class="flow">
@@ -162,8 +162,8 @@ CONSTRAINT fk_products_category
     </section>
 
     <section class="portfolio-section" aria-labelledby="next">
-      <h2 id="next">Now break it.</h2>
-      <p class="portfolio-section__intro">Clone it, run the tests, delete a lock. The README lists what it does not do yet.</p>
+      <h2 id="next">Read the code.</h2>
+      <p class="portfolio-section__intro">Clone it and run the tests. The README lists what it does not do yet.</p>
       <div class="contact-actions">
         <a class="button-link" href="https://github.com/vinny-Kev/seedling#readme" target="_blank" rel="noreferrer">Open the README</a>
         <a class="button-link" href="main-page.html#contact">Talk to me</a>
