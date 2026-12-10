@@ -24,6 +24,31 @@
       ]
     },
     {
+      "label": "Open-Source / Highlight Reel",
+      "name": "Seedling",
+      "page": { "text": "Watch the highlight reel →", "url": "seedling.html" },
+      "organization": "Open-Source Project",
+      "role": "Author",
+      "overview": "A multi-tenant inventory backend extracted from Bean, with a filtered Git history that keeps original authors and dates, then rebuilt to run on its own.",
+      "contribution": "Tenant membership and permissions, a stock ledger kept correct with row locks and idempotency keys, explicit staging and production database rules, and a CI merge gate on protected branches.",
+      "highlight": "25 concurrent stock-outs against 10 units: exactly 10 succeed. Tested against real PostgreSQL.",
+      "status": "Complete / Open-Source",
+      "statusNote": "54 tests run in CI. Not deployed or load-tested; limitations are listed in the README.",
+      "capabilities": [
+        { "name": "Tenancy", "items": ["Membership-based authorization", "Composite foreign keys across tenant data"] },
+        { "name": "Consistency", "items": ["Row locks on stock changes", "Append-only movement ledger", "Idempotent retries"] },
+        { "name": "Delivery", "items": ["CI merge gate", "Protected branches", "Per-environment database rules"] }
+      ],
+      "stack": ["Node.js", "Express 5", "PostgreSQL", "node:test", "GitHub Actions"],
+      "repository": {
+        "text": "github.com/vinny-Kev/seedling",
+        "url": "https://github.com/vinny-Kev/seedling"
+      },
+      "links": [
+        { "label": "View on GitHub", "url": "https://github.com/vinny-Kev/seedling" }
+      ]
+    },
+    {
       "theme": "clementine",
       "mark": "assets/clementine-mark.svg",
       "label": "Retail POS & Business Operating System",

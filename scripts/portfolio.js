@@ -98,6 +98,13 @@ const createInitiativeCard = (initiative) => {
 		createElement('p', 'initiative-card__highlight', initiative.highlight),
 		createElement('p', 'initiative-card__status', initiative.status)
 	);
+
+	// A page of its own gets a link on the closed card, not only under details.
+	if (initiative.page) {
+		const page = createElement('a', 'text-link initiative-card__page', initiative.page.text);
+		page.href = initiative.page.url;
+		heading.append(page);
+	}
 	header.append(heading);
 	card.append(header);
 
@@ -118,8 +125,11 @@ const createInitiativeCard = (initiative) => {
 
 		const action = createElement('a', 'button-link', link.label);
 		action.href = link.url;
-		action.target = '_blank';
-		action.rel = 'noreferrer';
+		// Pages on this site open in place; everything else opens in a new tab.
+		if (/^https?:/.test(link.url)) {
+			action.target = '_blank';
+			action.rel = 'noreferrer';
+		}
 		actions.append(action);
 	});
 

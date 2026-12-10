@@ -32,6 +32,7 @@ load('initiatives', 'initiatives').forEach((item, i) => {
 	});
 	if (item.stack) list(item, 'stack', where); // optional: undecided stacks are left out
 	if (item.repository) ['text', 'url'].forEach((f) => text(item.repository, f, `${where}.repository`));
+	if (item.page) ['text', 'url'].forEach((f) => text(item.page, f, `${where}.page`));
 	item.links.forEach((link, j) => text(link, 'label', `${where}.links[${j}]`));
 });
 

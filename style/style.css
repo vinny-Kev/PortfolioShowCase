@@ -1684,3 +1684,12 @@ body.portfolio {
   margin: 0;
   padding: 20px 0 8px;
 }
+
+.initiative-card__page {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 600;
+}

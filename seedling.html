@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Seedling highlight reel - Kevin Roy Maglaqui</title>
+  <meta name="description" content="Seedling is an open-source multi-tenant inventory backend: stock that never oversells, isolated tenants, and a Git history you can read.">
+  <link rel="canonical" href="https://kevinroymaglaqui.is-a.dev/seedling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Seedling highlight reel - Kevin Roy Maglaqui">
+  <meta property="og:description" content="Four moments from an open-source multi-tenant inventory backend.">
+  <meta property="og:url" content="https://kevinroymaglaqui.is-a.dev/seedling.html">
+  <meta property="og:image" content="https://kevinroymaglaqui.is-a.dev/assets/kevin-pfp.jpg">
+  <meta name="theme-color" content="#0b0c0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.jfif">
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/seedling.css">
+</head>
+<body class="reel">
+  <main>
+    <header class="portfolio-header">
+      <span class="section-index">Highlight reel</span>
+      <h1>Seedling</h1>
+      <p class="eyebrow">A multi-tenant inventory backend, cut from Bean so you can read it.</p>
+      <p class="hero-bio">Four moments that show how I engineer: what stays correct when requests collide, what keeps one organization out of another, a bug caught before release, and how a change gets to <code>main</code>.</p>
+      <p class="reel__facts">Node.js · Express 5 · PostgreSQL · MIT · not deployed</p>
+      <div class="contact-actions">
+        <a class="button-link" href="https://github.com/vinny-Kev/seedling" target="_blank" rel="noreferrer">Read the code on GitHub</a>
+        <a class="button-link" href="main-page.html#initiatives">Back to portfolio</a>
+      </div>
+    </header>
+
+    <section class="portfolio-section moment" aria-labelledby="m1">
+      <div class="moment__story">
+        <span class="section-index">01 — Concurrency</span>
+        <h2 id="m1">10 units. 25 buyers.</h2>
+        <p>Every stock movement locks the product's balance row first, so requests for one product queue and each sees what the last one left. A test fires 25 stock-outs at 10 units: exactly 10 succeed.</p>
+        <p>Remove the lock and that test fails. I checked.</p>
+        <figure class="race">
+          <div class="race__grid" role="img" aria-label="25 requests: 10 succeed and 15 are refused for insufficient stock">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <figcaption><span class="race__key race__key--ok"></span> 10 × <code>201</code> <span class="race__key"></span> 15 × <code>409 INSUFFICIENT_STOCK</code></figcaption>
+        </figure>
+      </div>
+      <div class="moment__proof">
+        <pre tabindex="0" aria-label="Excerpt from the stock movement service"><code>const item = (await client.query(
+  `SELECT b.quantity, p.archived_at
+   FROM inventory_balances b
+   JOIN products p ON p.tenant_id = b.tenant_id
+                  AND p.id = b.product_id
+   WHERE b.tenant_id = $1 AND b.product_id = $2
+   <mark>FOR UPDATE</mark>`,
+  [req.tenant.id, productId],
+)).rows[0];
+…
+const quantityAfter = item.quantity + delta;
+if (quantityAfter &lt; 0)
+  return fail(409, 'INSUFFICIENT_STOCK',
+              `Only ${item.quantity} in stock.`);</code></pre>
+        <p><a class="text-link" href="https://github.com/vinny-Kev/seedling/blob/38362a6/src/inventory/services/inventoryService.js#L38-L51" target="_blank" rel="noreferrer">inventoryService.js</a></p>
+      </div>
+    </section>
+
+    <section class="portfolio-section moment" aria-labelledby="m2">
+      <div class="moment__story">
+        <span class="section-index">02 — Tenant isolation</span>
+        <h2 id="m2">The URL picks. Membership decides.</h2>
+        <p>A tenant ID in a request is only a selector. Authority comes from the caller's membership row, read every time, and a non-member gets the same <code>404</code> as for a tenant that does not exist.</p>
+        <p>The database backs this up: references between tenant-owned rows include the tenant ID, so a product cannot point at another organization's category.</p>
+        <p class="moment__limit">The limit: isolation is enforced by the application. There is no row-level security.</p>
+      </div>
+      <div class="moment__proof">
+        <pre tabindex="0" aria-label="Excerpts showing the membership check and the composite foreign key"><code>-- who may enter
+FROM tenants t
+JOIN tenant_members tm
+  ON tm.tenant_id = t.id AND tm.user_id = $2
+WHERE t.id = $1
+
+-- what may point at what
+CONSTRAINT fk_products_category
+  FOREIGN KEY (<mark>tenant_id</mark>, category_id)
+  REFERENCES categories (<mark>tenant_id</mark>, id)</code></pre>
+        <p><a class="text-link" href="https://github.com/vinny-Kev/seedling/blob/38362a6/test/tenancy.test.js" target="_blank" rel="noreferrer">The tests that try to break in</a></p>
+      </div>
+    </section>
+
+    <section class="portfolio-section moment" aria-labelledby="m3">
+      <div class="moment__story">
+        <span class="section-index">03 — Review</span>
+        <h2 id="m3">The history was lying.</h2>
+        <p>Balances were right, but under concurrency the movement history could list entries out of order. <code>now()</code> is when a transaction starts, not when it gets the lock.</p>
+        <p>A review pass by a second coding agent found it. I added the test, watched it fail, then ordered by ID, which is assigned under the lock.</p>
+      </div>
+      <div class="moment__proof">
+        <pre tabindex="0" aria-label="The one-line fix"><code><del>- ORDER BY m.created_at DESC, m.id DESC</del>
+<ins>+ ORDER BY m.id DESC</ins></code></pre>
+        <p><a class="text-link" href="https://github.com/vinny-Kev/seedling/commit/189e006" target="_blank" rel="noreferrer">The fix commit, with the other findings</a></p>
+      </div>
+    </section>
+
+    <section class="portfolio-section moment" aria-labelledby="m4">
+      <div class="moment__story">
+        <span class="section-index">04 — Shipping and collaboration</span>
+        <h2 id="m4">Nothing walks into main.</h2>
+        <p>Work goes from my branch into <code>main-staging</code>, then into <code>main</code>. The shared branches are protected, and a change needs a pull request plus three passing checks.</p>
+        <p>The history is a filtered slice of Bean, with original authors and dates. Collaboration in it is small and real: Faith Gasmen wrote an early inventory update endpoint, and the guard that stops development touching a remote database started as their change in Bean.</p>
+      </div>
+      <div class="moment__proof">
+        <ol class="flow">
+          <li><code>kevin-dev</code><span>where I work</span></li>
+          <li><code>main-staging</code><span>integration</span></li>
+          <li><code>main</code><span>releasable</span></li>
+        </ol>
+        <ul class="gate">
+          <li>Code and migration guardrails</li>
+          <li>Secret scan on the added commits</li>
+          <li>Migrations and tests on PostgreSQL</li>
+        </ul>
+        <p><a class="text-link" href="https://github.com/vinny-Kev/seedling/blob/main/docs/engineering/branching-and-environments.md" target="_blank" rel="noreferrer">Branching and environments</a></p>
+        <p><a class="text-link" href="https://github.com/vinny-Kev/seedling/commit/dc5095f" target="_blank" rel="noreferrer">Faith's commit</a></p>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="next">
+      <h2 id="next">Now break it.</h2>
+      <p class="portfolio-section__intro">Clone it, run the tests, delete a lock. The README lists what it does not do yet.</p>
+      <div class="contact-actions">
+        <a class="button-link" href="https://github.com/vinny-Kev/seedling#readme" target="_blank" rel="noreferrer">Open the README</a>
+        <a class="button-link" href="main-page.html#contact">Talk to me</a>
+      </div>
+    </section>
+  </main>
+  <script src="scripts/orbNetwork.js"></script>
+</body>
+</html>
