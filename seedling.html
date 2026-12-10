@@ -65,6 +65,42 @@ if (quantityAfter &lt; 0)
       </div>
     </section>
 
+    <section class="portfolio-section trace" aria-labelledby="trace-title">
+      <span class="section-index">Walkthrough</span>
+      <h2 id="trace-title">Follow a request.</h2>
+      <p class="portfolio-section__intro">One stock movement, from the browser to the database. Pick a request and watch how far it gets.</p>
+      <div class="trace__choices" role="group" aria-label="Choose a request" hidden>
+        <button type="button" data-request="ok" aria-pressed="true">Stock out 3 of 10</button>
+        <button type="button" data-request="stranger" aria-pressed="false">Not a member</button>
+        <button type="button" data-request="operator" aria-pressed="false">Operator adjusts stock</button>
+        <button type="button" data-request="oversell" aria-pressed="false">Sell 11 of 10</button>
+        <button type="button" data-request="replay" aria-pressed="false">Same request twice</button>
+        <button type="button" data-request="forged" aria-pressed="false">Forged cross-site POST</button>
+      </div>
+      <div class="trace__body">
+        <div class="trace__steps">
+          <div class="trace__step is-on" data-step>Origin check<span>originMiddleware.js</span></div>
+          <div class="trace__step is-on" data-step>Session<span>sessionAuthMiddleware.js</span></div>
+          <div class="trace__step is-on" data-step>Membership and role<span>requireTenantMember.js</span></div>
+          <div class="trace__step is-on" data-step>Validation<span>inventoryMiddleware.js</span></div>
+          <div class="trace__tx">
+            <p class="trace__tx-label">One transaction</p>
+            <div class="trace__step is-on" data-step>Claim idempotency key<span>idempotency.js</span></div>
+            <div class="trace__step is-on" data-step>Lock balance row<span>FOR UPDATE</span></div>
+            <div class="trace__step is-on" data-step>Check stock<span>inventoryService.js</span></div>
+            <div class="trace__step is-on" data-step>Update balance<span>inventory_balances</span></div>
+            <div class="trace__step is-on" data-step>Record movement<span>inventory_movements</span></div>
+            <div class="trace__step is-on" data-step>Write audit entry<span>audit_logs</span></div>
+            <div class="trace__step is-on" data-step>Commit<span>transaction.js</span></div>
+          </div>
+        </div>
+        <div class="trace__result" aria-live="polite">
+          <p class="trace__status" data-ok-why="Balance, movement and audit entry commit together, and the response is stored under the key.">201 Created</p>
+          <p class="trace__why">Balance, movement and audit entry commit together, and the response is stored under the key.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="portfolio-section moment" aria-labelledby="m2">
       <div class="moment__story">
         <span class="section-index">02 — Tenant isolation</span>
@@ -135,5 +171,6 @@ CONSTRAINT fk_products_category
     </section>
   </main>
   <script src="scripts/orbNetwork.js"></script>
+  <script src="scripts/seedling.js"></script>
 </body>
 </html>

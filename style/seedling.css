@@ -196,3 +196,148 @@ body.reel {
     font-size: 0.72rem;
   }
 }
+
+/* ---------- Follow a request ---------- */
+.trace__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.trace__choices[hidden] {
+  display: none;
+}
+
+.trace__choices button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--seam);
+  color: var(--bone);
+  background: var(--carbon);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.trace__choices button:hover {
+  border-color: var(--bone);
+}
+
+.trace__choices button[aria-pressed='true'] {
+  border-color: var(--jade);
+  color: var(--carbon);
+  background: var(--jade);
+  font-weight: 600;
+}
+
+.trace__body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 24px clamp(24px, 4vw, 56px);
+  align-items: start;
+  max-width: 1100px;
+}
+
+.trace__steps,
+.trace__tx {
+  display: grid;
+  gap: 6px;
+}
+
+.trace__tx {
+  padding: 12px;
+  border: 1px dashed var(--jade);
+}
+
+.trace__tx-label {
+  margin: 0 0 4px;
+  color: var(--jade-bright);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trace__step {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--seam);
+  background: #090b0a;
+  transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.trace__step span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.trace__step.is-on {
+  border-color: var(--jade);
+  background: #10241b;
+}
+
+.trace__step.is-stop {
+  border-color: #ff8a5c;
+  background: #2a150e;
+}
+
+.trace__step.is-skipped {
+  opacity: 0.4;
+}
+
+.trace__tx.is-rolled-back {
+  border-color: #ff8a5c;
+}
+
+.trace__tx.is-rolled-back .trace__tx-label {
+  color: #ff8a5c;
+}
+
+.trace__result {
+  position: sticky;
+  top: 24px;
+  min-height: 11rem;
+  padding: 20px 22px;
+  border: 1px solid var(--seam);
+  background: #090b0a;
+}
+
+.trace__status {
+  margin: 0 0 12px;
+  color: var(--jade-bright);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+}
+
+.trace__status.is-refused {
+  color: #ff8a5c;
+}
+
+.trace__why {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* On narrow screens the outcome goes above the steps, so it is visible right after a tap. */
+@media (max-width: 900px) {
+  .trace__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trace__result {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace__step {
+    transition: none;
+  }
+}
