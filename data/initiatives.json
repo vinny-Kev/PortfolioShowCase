@@ -51,13 +51,13 @@
     {
       "theme": "clementine",
       "mark": "assets/clementine-mark.svg",
-      "label": "Retail POS & Business Operating System",
+      "label": "Inventory & Business Operations",
       "name": "Clementine BOS",
       "organization": "Bean Enterprise Solutions",
       "role": "Creator & Lead Engineer",
       "overview": "A mission-critical retail Business Operating System engineered for neighbourhood shops and micro-retailers. Built to power counter sales, barcode scanning, append-only stock ledgers, and cashier governance with high resilience on unreliable networks.",
       "contribution": "Architected and engineered the Android cashier application in Kotlin and Jetpack Compose with on-device ML Kit barcode scanning and crash-safe cart persistence. Designed the Spring Boot REST backend with Flyway migrations, pessimistic row-level locking for zero-race-condition transactions, and idempotent sales handling.",
-      "highlight": "Native Android POS with on-device ML barcode scanning and an idempotent Spring Boot backend with append-only inventory ledgers.",
+      "highlight": "Native Android inventory and sales-tracking app with on-device ML barcode scanning and an idempotent Spring Boot backend with append-only inventory ledgers.",
       "status": "Pre-Release / UAT Pilot",
       "statusNote": "Targeting production deployment and Google Play Store distribution.",
       "capabilities": [
