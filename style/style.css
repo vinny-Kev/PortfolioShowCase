@@ -1693,3 +1693,36 @@ body.portfolio {
   margin-top: 6px;
   font-weight: 600;
 }
+
+
+/* ---------- Neon name (landing page) ---------- */
+/* Lit tube: bone core, jade halo. A flicker drops a letter to an unlit tube for a moment. Only opacity animates. */
+h1[data-neon] {
+  text-shadow:
+    0 0 0.04em rgba(233, 236, 232, 0.55),
+    0 0 0.16em rgba(92, 194, 147, 0.7),
+    0 0 0.45em rgba(63, 163, 122, 0.45);
+}
+
+.neon-word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-flickering {
+    animation: neon-flicker var(--flicker-ms, 700ms) steps(1, end);
+  }
+
+  @keyframes neon-flicker {
+    0%   { opacity: 1; }
+    8%   { opacity: 0.12; }
+    16%  { opacity: 1; }
+    26%  { opacity: 0.2; }
+    34%  { opacity: 0.85; }
+    46%  { opacity: 0.1; }
+    60%  { opacity: 1; }
+    72%  { opacity: 0.35; }
+    84%  { opacity: 1; }
+    100% { opacity: 1; }
+  }
+}
