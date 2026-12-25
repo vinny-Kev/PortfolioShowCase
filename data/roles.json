@@ -5,8 +5,8 @@
       "title": "Junior Software Engineer",
       "company": "Paynamics Technologies Inc.",
       "highlights": [
-        "Developed and deployed a backend module for a white-label Banking-as-a-Service (BaaS) platform, implementing CRUD REST endpoints, audit logging, and a postback integration that keeps database operations synchronized across microservices. The platform supports digital wallets, bill payments, collections, and 50+ payment channels.",
-        "Entrusted with resolving critical penetration-testing findings within the first six months, strengthening API security through remediation of identified vulnerabilities and improvements to input validation and sanitization.",
+        "Developed and deployed a backend module for a white-label Banking-as-a-Service (BaaS) platform that supports digital wallets and 50+ payment channels, implementing CRUD REST endpoints, audit logging, and a postback integration that keeps database operations synchronized across microservices.",
+        "Remediated critical penetration-testing findings within the first six months, strengthening API security and improving input validation and sanitization.",
         "Tested API endpoints and integration flows and shipped changes through Git-based merge requests across staging environments."
       ],
       "current": true

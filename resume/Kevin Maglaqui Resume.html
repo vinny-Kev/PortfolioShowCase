@@ -19,14 +19,15 @@
   p { margin: 2px 0; }
   .skills p { margin: 1px 0; }
   .clear { clear: both; }
+  a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
 
 <h1>Kevin Roy V. Maglaqui</h1>
 <p class="title">Software Engineer | Backend &amp; Infrastructure</p>
-<p class="contact">Metro Manila, Philippines | Open to remote | kevinroymaglaqui29@gmail.com<br>
-kevinroymaglaqui.is-a.dev | github.com/vinny-Kev | linkedin.com/in/kevin-roy-maglaqui-1664352b7</p>
+<p class="contact">Metro Manila, Philippines | Open to remote | <a href="mailto:kevinroymaglaqui29@gmail.com">kevinroymaglaqui29@gmail.com</a><br>
+<a href="https://kevinroymaglaqui.is-a.dev">kevinroymaglaqui.is-a.dev</a> | <a href="https://github.com/vinny-Kev">github.com/vinny-Kev</a> | <a href="https://linkedin.com/in/kevin-roy-maglaqui-1664352b7">linkedin.com/in/kevin-roy-maglaqui-1664352b7</a></p>
 
 <h2>SUMMARY</h2>
 <p>Software engineer building backend systems for a white-label Banking-as-a-Service platform. Previously built flight-information reporting and a 3-node Proxmox HA cluster. Founder of Bean Enterprise Solutions, building the Clementine BOS inventory and business operations app (in UAT) and a multitenant business platform. Independent work includes Python ML services, from model training to serving and drift metrics.</p>
@@ -35,8 +36,8 @@ kevinroymaglaqui.is-a.dev | github.com/vinny-Kev | linkedin.com/in/kevin-roy-mag
 
 <div class="role"><b>Junior Software Engineer</b> | Paynamics Technologies Inc., Makati City <span class="dates">July 2026 - Present</span></div>
 <ul>
-  <li>Developed and deployed a backend module for a white-label Banking-as-a-Service (BaaS) platform, implementing CRUD REST endpoints, audit logging, and a postback integration that keeps database operations synchronized across microservices. The platform supports digital wallets, bill payments, collections, and 50+ payment channels.</li>
-  <li>Entrusted with resolving critical penetration-testing findings within the first six months, strengthening API security through remediation of identified vulnerabilities and improvements to input validation and sanitization.</li>
+  <li>Developed and deployed a backend module for a white-label Banking-as-a-Service (BaaS) platform that supports digital wallets and 50+ payment channels, implementing CRUD REST endpoints, audit logging, and a postback integration that keeps database operations synchronized across microservices.</li>
+  <li>Remediated critical penetration-testing findings within the first six months, strengthening API security and improving input validation and sanitization.</li>
   <li>Tested API endpoints and integration flows and shipped changes through Git-based merge requests across staging environments.</li>
 </ul>
 
@@ -49,37 +50,38 @@ kevinroymaglaqui.is-a.dev | github.com/vinny-Kev | linkedin.com/in/kevin-roy-mag
 </ul>
 
 <h2>PROJECTS</h2>
-<p><b>Clementine BOS</b> | Creator &amp; Lead Engineer, two-developer team | bean.enterprises/products/clementine</p>
+<p><b>Clementine BOS</b> | Creator &amp; Lead Engineer, two-developer team | <a href="https://bean.enterprises/products/clementine">bean.enterprises/products/clementine</a></p>
 <ul>
   <li>Lead development of an Android inventory and sales-tracking app (Kotlin, Jetpack Compose, ML Kit barcode scanning) and a Spring Boot / PostgreSQL backend with idempotent sale recording, row-level locking, and an append-only stock ledger.</li>
   <li>Set up GitHub Actions CI (backend and Android tests, lint, Docker build) and a guarded DEV &rarr; PRESTAG &rarr; STAG &rarr; UAT &rarr; PROD promotion flow that only moves tested commits.</li>
   <li>Deployed to a UAT environment on Render and Neon PostgreSQL.</li>
 </ul>
 
-<p><b>Bean Enterprise Management System</b> | Founder &amp; Technical Lead | bean.enterprises</p>
+<p><b>Bean Enterprise Management System</b> | Founder &amp; Technical Lead | <a href="https://bean.enterprises">bean.enterprises</a></p>
 <ul>
   <li>Building a multi-tenant enterprise management platform designed to centralize business operations, connecting inventory, sales, branch management, and internal ticketing through a unified system.</li>
-  <li>Architected and developed the majority of the backend using Node.js, Express, and PostgreSQL, implementing authentication, email-verified registration, role-based permissions, PostgreSQL-backed sessions, and audit logging. Pilot live at pilot.bean.enterprises.</li>
+  <li>Architected and developed the majority of the backend using Node.js, Express, and PostgreSQL, implementing authentication, email-verified registration, role-based permissions, PostgreSQL-backed sessions, and audit logging. Pilot live at <a href="https://pilot.bean.enterprises/operations">pilot.bean.enterprises</a>.</li>
 </ul>
 
-<p><b>Cold Friend, Come In</b> | Creator &amp; Lead Engine Developer, open source | github.com/vinny-Kev/Cold-Friend-Come-In.</p>
+<p><b>Cold Friend, Come In</b> | Creator &amp; Lead Engine Developer, open source | <a href="https://github.com/vinny-Kev/Cold-Friend-Come-In.">github.com/vinny-Kev/Cold-Friend-Come-In.</a></p>
 <ul>
   <li>Building a first-person survival horror game in Java 21 and jMonkeyEngine, with a seeded procedural world, a simulation kept separate from the rendering engine, and 500+ automated tests. In development.</li>
-  <li>Designed an adaptive enemy AI that profiles how each player fights and picks its form and tactics to match, then measured it over 100 automated rounds against five scripted player bots (kevinroymaglaqui.is-a.dev/adaptive-predator.html).</li>
+  <li>Designed an adaptive enemy AI that profiles how each player fights and picks its form and tactics to match, then measured it over 100 automated rounds against five scripted player bots (<a href="https://kevinroymaglaqui.is-a.dev/adaptive-predator.html">kevinroymaglaqui.is-a.dev/adaptive-predator.html</a>).</li>
 </ul>
 
 <h2>SKILLS</h2>
 <div class="skills">
-  <p><b>Languages:</b> Kotlin, Java, Python, JavaScript, TypeScript, PHP, SQL</p>
-  <p><b>Backend:</b> REST API design, Spring Boot, FastAPI, Node.js/Express, Laravel, Prisma ORM, Jetpack Compose</p>
-  <p><b>Databases:</b> MongoDB, PostgreSQL, MySQL, Redis</p>
-  <p><b>Infrastructure:</b> Proxmox HA, Docker, Linux, VMware, AWS (CloudWatch), Git, GitHub Actions, CI/CD</p>
+  <p><b>Languages:</b> Java, Kotlin, Python, JavaScript, TypeScript, PHP, SQL</p>
+  <p><b>Backend:</b> REST API design, Spring Boot, FastAPI, Node.js/Express, Flask, Laravel, Prisma ORM</p>
+  <p><b>Mobile / Frontend:</b> Android (Jetpack Compose, CameraX, ML Kit), React, Vite</p>
+  <p><b>Databases:</b> PostgreSQL, MySQL, MongoDB, Redis, Flyway migrations</p>
+  <p><b>Infrastructure:</b> Proxmox HA, Docker, Linux, VMware, AWS (CloudWatch), Render, Netlify, Git, GitHub Actions, CI/CD</p>
+  <p><b>Testing / Tooling:</b> JUnit, Vitest, pytest, Claude Code</p>
   <p><b>ML / Data:</b> scikit-learn, CatBoost, pandas, feature engineering, model evaluation</p>
 </div>
 
 <h2>EDUCATION</h2>
-<p><b>B.S. Information Technology</b> | Saint Louis University, Baguio City | 2026</p>
-<p>Certifications: HackerRank Java &amp; Python (Basic); Accenture Software Engineering Job Simulation</p>
+<p><b>B.S. Information Technology</b> | Saint Louis University, Baguio City | 2026 | Cert: Accenture Software Engineering Job Simulation</p>
 
 </body>
 </html>
