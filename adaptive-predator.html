@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Adaptive Predator: Behavioral AI Engineering - Kevin Roy Maglaqui</title>
+  <meta name="description" content="An adaptive horror enemy that observes player behavior and picks its form and tactics, tested against five simulated player archetypes in a purpose-built experimentation environment.">
+  <link rel="canonical" href="https://kevinroymaglaqui.is-a.dev/adaptive-predator.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Adaptive Predator: Behavioral AI Engineering - Kevin Roy Maglaqui">
+  <meta property="og:description" content="Engineering an adaptive horror enemy, and the simulation environment used to test it.">
+  <meta property="og:url" content="https://kevinroymaglaqui.is-a.dev/adaptive-predator.html">
+  <meta property="og:image" content="https://kevinroymaglaqui.is-a.dev/assets/kevin-pfp.jpg">
+  <meta name="theme-color" content="#0b0c0c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.jfif">
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="style/seedling.css">
+  <link rel="stylesheet" href="style/adaptive-predator.css">
+</head>
+<body class="reel predator">
+  <main>
+    <header class="portfolio-header">
+      <span class="section-index">Cold Friend, Come In</span>
+      <h1>Adaptive Predator <span class="predator__discipline"><span class="visually-hidden">— </span>Behavioral AI Engineering</span></h1>
+      <p class="hero-bio">Engineering an adaptive horror enemy that observes player behavior and responds with contextual combat strategies.</p>
+      <p class="reel__facts">Java 21 · jMonkeyEngine 3.9 · in development</p>
+      <div class="predator__intro">
+        <p>A conventional enemy follows predefined attack patterns. I wanted one that responds differently depending on how you approach the encounter. The Shapeshifter Monster watches what a player does, builds a profile of their habits, and uses it to choose between four forms: human, wolf, bear and nightmare.</p>
+        <p>That is hard to evaluate by playing it, because I only play one way. So I wrote five player bots that each play differently, and an environment to run them against the monster and see what it decides.</p>
+      </div>
+    </header>
+
+    <section class="portfolio-section" aria-labelledby="environment">
+      <span class="section-index">01 — The recording</span>
+      <h2 id="environment">Behavioral AI Experimentation Environment</h2>
+      <p class="portfolio-section__intro">This is the third-person tool I built to configure encounters, simulate player archetypes and observe the monster's responses. It is not gameplay footage: the game itself is played in first person.</p>
+      <figure class="predator__video">
+        <iframe src="https://www.youtube-nocookie.com/embed/GLjpuUF4kdU" title="Behavioral AI Experimentation Environment: rounds 6 to 10, five player bots against the Shapeshifter Monster" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <figcaption>
+          <span>Rounds 6–10 of a ten-round run. 3 min 27 s.</span>
+          <span>© Kevin Roy Maglaqui — <a href="https://kevinroymaglaqui.is-a.dev/">kevinroymaglaqui.is-a.dev</a></span>
+        </figcaption>
+      </figure>
+      <p class="predator__note">The overlay shows which bot is playing, the stage of the hunt, the monster's current form and distance, and what it has concluded about the player. It labels the human form <code>STRANGER</code>.</p>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="archetypes">
+      <span class="section-index">02 — Player simulation</span>
+      <h2 id="archetypes">Five players. One monster.</h2>
+      <p class="portfolio-section__intro">These are simulated players, not monster personalities. Each one gives the same enemy system something different to read. A habit shifts the odds of each response; it never guarantees one.</p>
+      <div class="archetypes">
+        <article>
+          <h3>Defensive</h3>
+          <dl>
+            <dt>The bot</dt><dd>Holds position with the axe up, keeps facing the monster, and swings when it comes within reach.</dd>
+            <dt>What the monster observes</dt><dd>Someone armed, standing still and facing it.</dd>
+            <dt>What it may do</dt><dd>Approach disguised as a human asking for help, then strike up close. Or come as a bear. In nightmare form it can make a noise behind the player, circle to their blind side, and punish a missed swing.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Archer / Kiter</h3>
+          <dl>
+            <dt>The bot</dt><dd>Keeps the bow trained on the monster and backs away once it gets close. It turns at a limited speed and loses sight of it behind trees.</dd>
+            <dt>What the monster observes</dt><dd>A drawn bow.</dd>
+            <dt>What it may do</dt><dd>Favor the wolf where there are trees: move from trunk to trunk, sidestep when aimed at, and rush over the last few metres. The human disguise is almost ruled out.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Aggressive</h3>
+          <dl>
+            <dt>The bot</dt><dd>Runs straight at the monster with the axe.</dd>
+            <dt>What the monster observes</dt><dd>Someone closing the distance with a weapon ready.</dd>
+            <dt>What it may do</dt><dd>Bait the chase. Before it commits, it bolts when rushed with an axe and tries to keep about 24 metres away, which can draw the player far from home. Once they are out of breath and a long way from the cabin, it is readier to attack, usually by turning into a bear to finish them. The bear shrugs off the first blow. If it comes as a wolf or nightmare instead, it dodges swings and may counter a miss.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Evasive</h3>
+          <dl>
+            <dt>The bot</dt><dd>Runs for the cabin as soon as the hunt starts, and shuts the door behind it.</dd>
+            <dt>What the monster observes</dt><dd>Someone moving away from it.</dd>
+            <dt>What it may do</dt><dd>Any form, with a small lean toward the wolf; this habit moves the odds least. A charge aims ahead of a runner, and the nightmare form can move to cut off the way home. In daylight, a shut door ends the hunt.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Opportunistic</h3>
+          <dl>
+            <dt>The bot</dt><dd>Works with its back mostly turned, then faces the monster and strikes once it is close.</dd>
+            <dt>What the monster observes</dt><dd>Swings timed to its own attacks.</dd>
+            <dt>What it may do</dt><dd>Favor the bear or the human disguise. In nightmare form it waits longer before committing and is more likely to swerve before contact.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="results">
+      <span class="section-index">03 — Experimental results</span>
+      <h2 id="results">Same system, different encounters.</h2>
+      <p class="portfolio-section__intro">Rounds 6–10, as logged by the tool. The odds are how likely that form was when the monster chose it, worked out from the logged weights.</p>
+      <table class="rounds">
+        <thead>
+          <tr><th scope="col">Round</th><th scope="col">Player bot</th><th scope="col">Monster form</th><th scope="col">Odds</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">6</th><td>Defensive</td><td>Human → Nightmare</td><td>54%</td><td>Monster beaten off</td></tr>
+          <tr><th scope="row">7</th><td>Archer</td><td>Wolf</td><td>58%</td><td>Monster beaten off</td></tr>
+          <tr><th scope="row">8</th><td>Aggressive</td><td>Bear</td><td>69%</td><td class="rounds__killed">Player bot killed</td></tr>
+          <tr><th scope="row">9</th><td>Evasive</td><td>Human</td><td>33%</td><td>Player bot escaped home</td></tr>
+          <tr><th scope="row">10</th><td>Opportunistic</td><td>Bear</td><td>52%</td><td class="rounds__killed">Player bot killed</td></tr>
+        </tbody>
+      </table>
+      <p class="predator__note">In round 6 the odds are for the human disguise; the nightmare is what was under it. Round 9 was not the likeliest pick: the bear stood at 43%. The choice is a weighted draw, so a player cannot learn one fixed answer.</p>
+      <div class="predator__limits">
+        <h3>How to read this</h3>
+        <ul>
+          <li>One round per archetype is an observation from a controlled simulation, not proof that the AI is generally intelligent or hard to beat.</li>
+          <li>Each round starts with the monster's profile of the bot already filled in, as if it had watched that habit for 90 seconds. The rounds test its response, not how quickly it learns.</li>
+          <li>The bots never run out of breath, so baiting a player into exhaustion shows up when a person plays, not in these rounds.</li>
+          <li>The profile is cleared between rounds, but the monster's wounds carry over, so the rounds are not fully independent.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="lessons">
+      <span class="section-index">04 — Lessons</span>
+      <h2 id="lessons">What testing taught me</h2>
+      <p class="portfolio-section__intro">Three problems the environment exposed. Two were in the test setup and one was in the monster.</p>
+      <dl class="contributions">
+        <div><dt>The bot that could not die</dt><dd>A bot looked invincible because the environment was healing it every frame. Bots in the rounds I watch and record now start healthy and take real damage, so a killed bot is a real result.</dd></div>
+        <div><dt>The archer that was a turret</dt><dd>The archer bot aimed perfectly, even through trees, which made cover worthless. I gave it a reaction time, a limited turning speed and a line of sight. Now the wolf's use of cover has something to work against.</dd></div>
+        <div><dt>The disguise that fooled no one</dt><dd>The monster read an archer standing still as someone waiting, and kept offering its human disguise to a player holding a bow. A bow in hand now all but rules the disguise out: in round 7 its odds were 0.2%.</dd></div>
+      </dl>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="architecture">
+      <span class="section-index">05 — Technical architecture</span>
+      <h2 id="architecture">From a habit to a decision.</h2>
+      <p class="portfolio-section__intro">The experimentation environment runs the real game's simulation, so the monster in the recording is the one in the game. Everything between the two outer steps is game code.</p>
+      <ol class="flow">
+        <li class="flow__lab"><b>Set up the round</b><span>Scene file: day, time, items, bots. Bot and monster are placed about 42 m apart near trees.</span></li>
+        <li class="flow__lab"><b>Bot acts</b><span>Every frame: where to face, whether to move, when to strike.</span></li>
+        <li><b>Observe</b><span>Only within 45 m and with a clear line of sight.</span></li>
+        <li><b>Update the profile</b><span>Seven habits, each a share of the time watched.</span></li>
+        <li><b>Choose a form</b><span>Score all four, then draw by weight.</span></li>
+        <li><b>Commit, or leave</b><span>Weigh the risk. It can back out.</span></li>
+        <li><b>Fight</b><span>Each form has its own tactics.</span></li>
+        <li class="flow__lab"><b>Record</b><span>Forms used, weights, commitment and outcome, logged automatically.</span></li>
+      </ol>
+      <p class="flow__key"><span class="flow__key-lab">Experimentation environment</span> <span>Game simulation</span></p>
+
+      <div class="mechanisms">
+        <div>
+          <h3>Behavioral observation</h3>
+          <p>The monster keeps a profile per player: defensive, aggressive, archer, evasive, opportunistic, cautious, or busy gathering. Nobody is one type; each habit is a share of the time it was watching.</p>
+          <p>To avoid overreacting to a single action, shares change gradually over about 90 seconds, and everything is scaled by a confidence that takes 60 seconds of watching to fill.</p>
+          <p><a class="text-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./blob/bcee02d/src/main/java/com/coldfriend/world/Tendencies.java" target="_blank" rel="noreferrer">Tendencies.java</a></p>
+        </div>
+        <div>
+          <h3>Form selection</h3>
+          <p>A hand-written scoring function. It combines the profile with what is true right now: a bow in hand, a charge, exhaustion, injury, how dense the trees are, and how wounded and hungry the monster is.</p>
+          <p>Forms that have drawn blood from this player are favored next time, and forms that failed are marked down.</p>
+          <p><a class="text-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./blob/bcee02d/src/main/java/com/coldfriend/world/HuntShape.java" target="_blank" rel="noreferrer">HuntShape.java</a></p>
+        </div>
+        <div>
+          <h3>Commitment</h3>
+          <p>A state machine takes it from closing in, to a warning the player can feel, to the hunt. After at least 12 seconds of warning it weighs the attack every 2 seconds: an armed player who has spotted it is a poor bet, a hurt or tired one is not. After 40 seconds without committing, it leaves.</p>
+          <p>If the player swaps weapons in that time, it reconsiders its form once.</p>
+          <p><a class="text-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./blob/bcee02d/src/main/java/com/coldfriend/world/DayStalk.java" target="_blank" rel="noreferrer">DayStalk.java</a></p>
+        </div>
+        <div>
+          <h3>Combat</h3>
+          <p>The human walks up asking for help and strikes within about 3 metres, or drops the act if it is doubted. The wolf works through cover. The bear charges. The wolf and nightmare react to a swing after a short delay, dodge only some of the time, and spend stamina doing it.</p>
+          <p>The nightmare form also uses a small neural network to rate where to move next: behind a trunk, round the player, across their way home, or straight in. I trained it offline against nine scripted stand-in players. It does not choose forms, and it does not learn during play.</p>
+          <p><a class="text-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./blob/bcee02d/src/main/java/com/coldfriend/world/RoofAmbush.java" target="_blank" rel="noreferrer">RoofAmbush.java</a>, <a class="text-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./blob/bcee02d/src/main/java/com/coldfriend/world/HuntTrainer.java" target="_blank" rel="noreferrer">HuntTrainer.java</a></p>
+        </div>
+        <div>
+          <h3>Environmental awareness</h3>
+          <p>Using cover is a decision. The wolf picks a trunk that brings it closer, and stands on the side the player cannot see. Before taking human form, the monster heads for cover to change out of sight. Line of sight accounts for trees, terrain and the cabin.</p>
+          <p>Some of what you see is not a decision: an arrow stopped by a tree is just physics. And the monster moves in straight lines during a hunt, with no pathfinding around trunks yet.</p>
+        </div>
+        <div>
+          <h3>Running experiments</h3>
+          <p>A round ends when the bot dies, the hunt is over, or time runs out, and the next bot takes its turn. The recorded run was set to continue for at least two turns per bot and until all four forms had appeared. That took ten rounds.</p>
+          <p>The same bots also run without graphics, over many generated worlds, writing every round to a CSV file for comparison.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-section" aria-labelledby="contributions">
+      <span class="section-index">06 — My engineering contributions</span>
+      <h2 id="contributions">What I built</h2>
+      <dl class="contributions">
+        <div><dt>The adaptive enemy</dt><dd>Perception, habit profiles, form scoring, the decision to commit, per-form combat, and the offline trainer for the nightmare form's movement.</dd></div>
+        <div><dt>The player bots</dt><dd>Five scripted archetypes with their own movement, aiming and timing, including the archer's limited turning speed and line of sight.</dd></div>
+        <div><dt>The experimentation environment</dt><dd>Scene files, round control, the third-person camera and live overlay, automatic outcome logging, and a mode that runs without graphics.</dd></div>
+        <div><dt>The integration</dt><dd>The environment is a separate project that builds against the game's source, drives its simulation from outside, and keeps its saves apart. The game needed no changes for it.</dd></div>
+      </dl>
+      <p class="predator__statement">I did not connect an AI API to an application. I engineered an adaptive behavioral system, simulated players to evaluate it, and built the environment to observe and test its decisions.</p>
+      <p class="predator__note">The game's source is public. The experimentation environment is not published yet.</p>
+      <div class="contact-actions">
+        <a class="button-link" href="https://github.com/vinny-Kev/Cold-Friend-Come-In./tree/core-gameplay" target="_blank" rel="noreferrer">Read the game's code on GitHub</a>
+        <a class="button-link" href="main-page.html#initiatives">Back to portfolio</a>
+      </div>
+    </section>
+  </main>
+  <script src="scripts/orbNetwork.js"></script>
+</body>
+</html>

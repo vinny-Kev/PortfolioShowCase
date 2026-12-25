@@ -159,6 +159,13 @@
       "highlight": "Deterministic 1.5 km² procedural world generator with topological reachability validation, running at ~600 FPS on Java 21.",
       "status": "In Development / Open-Source",
       "statusNote": "Foundation and procedural world generator complete; preparing for itch.io release.",
+      "achievement": {
+        "label": "Engineering achievement",
+        "title": "Adaptive Predator — Behavioral AI Engineering",
+        "text": "An experimental adaptive enemy system that observes player behavior and selects contextual forms and combat strategies.",
+        "action": "See the experiments",
+        "url": "adaptive-predator.html"
+      },
       "capabilities": [
         { "name": "World generation", "items": ["Seeded deterministic terrain (1.5 km²)", "Hydraulic river carving and downhill descent", "40,000+ instanced trees, rocks & foliage"] },
         { "name": "Engine architecture", "items": ["Zero-warning Java 21 modular monolith (-Werror)", "Engine-agnostic domain models (world, time, survival)", "Strict one-way dependency boundaries"] },

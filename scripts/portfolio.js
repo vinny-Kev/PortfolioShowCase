@@ -71,6 +71,19 @@ const createList = (items, className) => {
 
 const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
+// One piece of work inside a project that has its own page. The whole card is the link.
+const createAchievement = (achievement) => {
+	const link = createElement('a', 'achievement');
+	link.href = achievement.url;
+	link.append(
+		createElement('span', 'achievement__label', achievement.label),
+		createElement('h4', '', achievement.title),
+		createElement('span', 'achievement__text', achievement.text),
+		createElement('span', 'achievement__action', `${achievement.action} →`)
+	);
+	return link;
+};
+
 const createInitiativeCard = (initiative) => {
 	const card = createElement('article', initiative.theme ? `initiative-card initiative-card--${initiative.theme}` : 'initiative-card');
 	const header = createElement('div', 'initiative-card__header');
@@ -107,6 +120,10 @@ const createInitiativeCard = (initiative) => {
 	}
 	header.append(heading);
 	card.append(header);
+
+	if (initiative.achievement) {
+		card.append(createAchievement(initiative.achievement));
+	}
 
 	const details = createElement('details', 'initiative-card__details');
 	const summary = createElement('summary', '', 'Product details');

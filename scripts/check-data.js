@@ -1,7 +1,7 @@
 // Run before pushing: node scripts/check-data.js
 // Fails if a data file is missing a field that portfolio.js or roles.js reads.
 const assert = require('node:assert');
-const { readFileSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync } = require('node:fs');
 
 const load = (name, key) => {
 	const items = JSON.parse(readFileSync(`${__dirname}/../data/${name}.json`, 'utf8'))[key];
@@ -33,13 +33,16 @@ load('initiatives', 'initiatives').forEach((item, i) => {
 	if (item.stack) list(item, 'stack', where); // optional: undecided stacks are left out
 	if (item.repository) ['text', 'url'].forEach((f) => text(item.repository, f, `${where}.repository`));
 	if (item.page) ['text', 'url'].forEach((f) => text(item.page, f, `${where}.page`));
+	if (item.achievement) {
+		['label', 'title', 'text', 'action', 'url'].forEach((f) => text(item.achievement, f, `${where}.achievement`));
+		assert(existsSync(`${__dirname}/../${item.achievement.url}`), `${where}.achievement: page ${item.achievement.url} does not exist`);
+	}
 	item.links.forEach((link, j) => text(link, 'label', `${where}.links[${j}]`));
 });
 
 
 // Engineering Fundamentals: data/practice.json (LeetCode snapshot, repository, areas) and the journal index
 // data/problems.json plus the Markdown articles it points to. The checks exist so that the data cannot overstate the work.
-const { existsSync, readdirSync } = require('node:fs');
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const categories = { 'Algorithms & Data Structures': 'algorithms', 'SQL & Database Engineering': 'sql', 'Software Design': 'software-design' };

@@ -1,0 +1,346 @@
+/* Adaptive Predator showcase. Builds on style.css and the .reel base in seedling.css; accent is Cold Friend's ice blue. */
+.predator {
+  --signal: #56b8dc;
+  --killed: #ff8a5c;
+}
+
+.predator h1 {
+  font-size: clamp(3.2rem, 9.5vw, 8.5rem);
+}
+
+.predator__discipline {
+  display: block;
+  margin-top: 0.3em;
+  color: var(--signal);
+  font-size: 0.38em;
+  line-height: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.predator__intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 48px;
+  max-width: 1100px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--seam);
+}
+
+.predator__intro p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ---------- Recording ---------- */
+.predator__video {
+  max-width: 1200px;
+  margin: 0;
+}
+
+.predator__video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--seam);
+  background: #090b0a;
+}
+
+.predator__video figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.predator__note {
+  max-width: var(--measure);
+  margin: 24px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ---------- Archetypes ---------- */
+.archetypes {
+  border-top: 1px solid var(--seam);
+}
+
+.archetypes article {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 5fr);
+  gap: 16px 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--seam);
+}
+
+.predator h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.archetypes dl {
+  display: grid;
+  grid-template-columns: 4fr 3fr 6fr;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+.archetypes dt {
+  color: var(--signal);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.archetypes dd,
+.contributions dd {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Results ---------- */
+.rounds {
+  width: 100%;
+  max-width: 1000px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rounds th,
+.rounds td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--seam);
+  text-align: left;
+}
+
+.rounds thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rounds tbody th {
+  color: var(--signal);
+}
+
+.rounds td:nth-child(3) {
+  font-weight: 700;
+}
+
+.rounds .rounds__killed {
+  color: var(--killed);
+}
+
+.predator__limits {
+  max-width: var(--measure);
+  margin-top: 40px;
+}
+
+.predator__limits ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Architecture ---------- */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--signal);
+  background: #0c171c;
+}
+
+.flow .flow__lab {
+  border: 1px dashed var(--muted);
+  background: #090b0a;
+}
+
+.flow li span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 28px;
+  color: var(--muted);
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.flow__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.flow__key span::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 1px solid var(--signal);
+  vertical-align: -2px;
+}
+
+.flow__key .flow__key-lab::before {
+  border: 1px dashed var(--muted);
+}
+
+.mechanisms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(32px, 5vw, 72px);
+  max-width: 1200px;
+  margin-top: 56px;
+}
+
+.mechanisms p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ---------- Contributions ---------- */
+.contributions {
+  max-width: 1000px;
+  margin: 32px 0 0;
+  border-top: 1px solid var(--seam);
+}
+
+.contributions div {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--seam);
+}
+
+.contributions dt {
+  font-weight: 700;
+}
+
+.contributions dd {
+  color: var(--muted);
+}
+
+.predator__statement {
+  max-width: 44ch;
+  margin: 40px 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .predator__intro,
+  .mechanisms,
+  .archetypes article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow li:not(:last-child)::after {
+    content: '↓';
+    top: 100%;
+    left: 0;
+    width: 100%;
+    line-height: 28px;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .predator__discipline {
+    font-size: 0.45em;
+  }
+
+  .archetypes dl {
+    display: block;
+  }
+
+  .archetypes dd {
+    margin: 2px 0 14px;
+  }
+
+  .contributions div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Two lines per round instead of five squeezed columns. */
+  .rounds thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .rounds tr {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    gap: 2px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--seam);
+  }
+
+  .rounds th,
+  .rounds td {
+    padding: 0;
+    border: 0;
+  }
+
+  .rounds td:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+
+  .rounds td:nth-child(4) {
+    grid-area: 2 / 3;
+    color: var(--muted);
+  }
+
+  .rounds td:nth-child(4)::before {
+    content: 'odds ';
+  }
+
+  .rounds td:nth-child(5) {
+    grid-area: 3 / 2 / auto / span 2;
+  }
+}
