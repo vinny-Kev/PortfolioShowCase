@@ -5,9 +5,9 @@
       "title": "Junior Software Engineer",
       "company": "Paynamics Technologies Inc.",
       "highlights": [
-        "Built and deployed a backend module for a B2B digital payments platform: CRUD REST endpoints, audit logging, and a postback flow that keeps database writes in sync across microservices.",
-        "Trusted with critical penetration-test findings within the first six months, and closed them with input validation and sanitization, so malformed or unsafe data is rejected at the API.",
-        "Tested endpoints and integration flows, and shipped changes through Git merge requests across staging environments."
+        "Developed and deployed a backend module for a white-label Banking-as-a-Service (BaaS) platform, implementing CRUD REST endpoints, audit logging, and a postback integration that keeps database operations synchronized across microservices. The platform supports digital wallets, bill payments, collections, and 50+ payment channels.",
+        "Entrusted with resolving critical penetration-testing findings within the first six months, strengthening API security through remediation of identified vulnerabilities and improvements to input validation and sanitization.",
+        "Tested API endpoints and integration flows and shipped changes through Git-based merge requests across staging environments."
       ],
       "current": true
     },
