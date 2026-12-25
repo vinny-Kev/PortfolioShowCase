@@ -238,6 +238,151 @@
   line-height: 1.7;
 }
 
+/* ---------- Headless batch ---------- */
+.batch {
+  max-width: 1200px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--seam);
+  scroll-margin-top: 24px;
+}
+
+.batch p {
+  max-width: var(--measure);
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.batch h4 {
+  margin: 40px 0 0;
+  font-size: 1.1rem;
+}
+
+.batch__scroll {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.batch table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch th,
+.batch td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--seam);
+  text-align: left;
+}
+
+.batch thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  vertical-align: bottom;
+}
+
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 40px 56px;
+  margin-top: 20px;
+}
+
+.fig {
+  margin: 0;
+}
+
+.batch .fig__title {
+  margin: 0;
+  color: inherit;
+  font-weight: 700;
+}
+
+.batch .fig__sub {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.fig__bars {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fig__bars li {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  font-size: 0.95rem;
+}
+
+/* The bar and its count share the second column; 5em is kept free for the count. */
+.fig__bar {
+  grid-area: 1 / 2;
+  box-sizing: border-box;
+  width: calc((100% - 5em) * var(--n) / var(--max));
+  height: 18px;
+  border-radius: 0 4px 4px 0;
+  background: #6b7570;
+  forced-color-adjust: none;
+}
+
+.fig__bar--on {
+  background: var(--signal);
+}
+
+.fig__bar--miss {
+  border: 1.5px solid var(--muted);
+  background: none;
+}
+
+.fig__value {
+  grid-area: 1 / 2;
+  margin-left: calc((100% - 5em) * var(--n, 0) / var(--max) + 10px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fig figcaption {
+  margin-top: 18px;
+  max-width: var(--measure);
+  line-height: 1.6;
+}
+
+.fig-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-content: start;
+  margin: 0;
+}
+
+.fig-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.fig-stats dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.fig-stats dd {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
 /* ---------- Contributions ---------- */
 .contributions {
   max-width: 1000px;

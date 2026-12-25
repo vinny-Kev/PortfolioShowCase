@@ -183,8 +183,90 @@
         <div>
           <h3>Running experiments</h3>
           <p>A round ends when the bot dies, the hunt is over, or time runs out, and the next bot takes its turn. The recorded run was set to continue for at least two turns per bot and until all four forms had appeared. That took ten rounds.</p>
-          <p>The same bots also run without graphics, over many generated worlds, writing every round to a CSV file for comparison.</p>
+          <p>The same bots also run without graphics, over many generated worlds, writing every round to a CSV file for comparison. <a class="text-link" href="#batch">See a batch of 100 rounds</a>.</p>
         </div>
+      </div>
+      <div class="batch" id="batch">
+        <h3>A batch without graphics: 100 rounds</h3>
+        <p>Each of the five bots played 20 generated worlds. This is separate from the recorded run: here the environment heals the bot at every step so each round plays out in full. Bites count attacks that landed. They are not kills.</p>
+        <div class="batch__scroll" tabindex="0" role="region" aria-label="Batch summary by player bot">
+          <table>
+            <thead><tr><th scope="col">Player bot</th><th scope="col">Monster attacked</th><th scope="col">Forms it attacked in</th><th scope="col">Bites per round</th><th scope="col">Hits on monster per round</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Defensive</th><td>19 of 20</td><td>Bear 10, human 5, nightmare 3, wolf 1</td><td>4.9</td><td>3.8</td></tr>
+              <tr><th scope="row">Archer</th><td>19 of 20</td><td>Wolf 15, bear 3, nightmare 1</td><td>0</td><td>5.7</td></tr>
+              <tr><th scope="row">Aggressive</th><td>19 of 20</td><td>Bear 12, nightmare 4, wolf 3</td><td>8.3</td><td>5.7</td></tr>
+              <tr><th scope="row">Evasive</th><td>19 of 20</td><td>Bear 7, wolf 6, nightmare 4, human 2</td><td>0</td><td>0</td></tr>
+              <tr><th scope="row">Opportunistic</th><td>19 of 20</td><td>Bear 10, human 5, nightmare 2, wolf 2</td><td>5.5</td><td>4.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The forms shift with the player, as intended. The batch also shows a weakness: the monster never landed a bite on the archer or the runner.</p>
+        <h4>Fun stat #1: when in doubt, bear</h4>
+        <div class="figs">
+          <figure class="fig" aria-labelledby="fig-forms">
+            <p class="fig__title" id="fig-forms">What the monster came as</p>
+            <p class="fig__sub">Rounds out of 100, all five bots</p>
+            <ul class="fig__bars" style="--max: 42">
+              <li style="--n: 42"><span>Bear</span><span class="fig__bar fig__bar--on"></span><span class="fig__value">42</span></li>
+              <li style="--n: 27"><span>Wolf</span><span class="fig__bar"></span><span class="fig__value">27</span></li>
+              <li style="--n: 14"><span>Nightmare</span><span class="fig__bar"></span><span class="fig__value">14</span></li>
+              <li style="--n: 12"><span>Human</span><span class="fig__bar"></span><span class="fig__value">12</span></li>
+              <li style="--n: 5"><span>Never attacked</span><span class="fig__bar"></span><span class="fig__value">5</span></li>
+            </ul>
+            <figcaption>Pure power dominance is often the right answer, lmao.</figcaption>
+          </figure>
+          <figure class="fig" aria-labelledby="fig-bear">
+            <p class="fig__title" id="fig-bear">Did the bear draw blood?</p>
+            <p class="fig__sub">Bar length is the number of bear rounds. Filled means it drew blood, outlined means it never did. Bots cannot die here, so these are not kills.</p>
+            <ul class="fig__bars" style="--max: 12">
+              <li style="--n: 12"><span>Aggressive</span><span class="fig__bar fig__bar--on"></span><span class="fig__value">12 of 12</span></li>
+              <li style="--n: 10"><span>Defensive</span><span class="fig__bar fig__bar--on"></span><span class="fig__value">10 of 10</span></li>
+              <li style="--n: 10"><span>Opportunistic</span><span class="fig__bar fig__bar--on"></span><span class="fig__value">10 of 10</span></li>
+              <li style="--n: 7"><span>Evasive (runner)</span><span class="fig__bar fig__bar--miss"></span><span class="fig__value">0 of 7</span></li>
+              <li style="--n: 3"><span>Archer</span><span class="fig__bar fig__bar--miss"></span><span class="fig__value">0 of 3</span></li>
+            </ul>
+            <figcaption>The bear beats most play styles. The runner gets home and the archer beats it off.</figcaption>
+          </figure>
+        </div>
+        <p>But the game wouldn't be fun if a giant unkillable tank was the only thing that ever came for you. So I balanced the monster's preferences: the bear is often favored, never guaranteed, and against an archer the wolf is the likelier pick. Unkillable is only half true, too. You can't kill it with normal weapons, but you can drive it off.</p>
+        <h4>Fun stat #2: the archer bot basically has aimbot</h4>
+        <div class="figs">
+          <figure class="fig" aria-labelledby="fig-archer">
+            <p class="fig__title" id="fig-archer">What the monster tried on the archer</p>
+            <p class="fig__sub">The 19 rounds it attacked, out of 20</p>
+            <ul class="fig__bars" style="--max: 15">
+              <li style="--n: 15"><span>Wolf</span><span class="fig__bar fig__bar--on"></span><span class="fig__value">15</span></li>
+              <li style="--n: 3"><span>Bear</span><span class="fig__bar"></span><span class="fig__value">3</span></li>
+              <li style="--n: 1"><span>Nightmare</span><span class="fig__bar"></span><span class="fig__value">1</span></li>
+            </ul>
+            <figcaption>The wolf lost all 15, but only because of literal aimbot. From my own playtesting, it works against real players, because most people don't have robot-level aim, lmao.</figcaption>
+          </figure>
+          <dl class="fig-stats">
+            <div><dt>Bites on the archer, per round</dt><dd>0</dd></div>
+            <div><dt>Arrows into the monster, per round</dt><dd>5.7</dd></div>
+          </dl>
+        </div>
+        <p>The bot shoots like that even with a reaction delay, slower turning, a slight sway and no seeing through trees. It just never panics.</p>
+        <h4>Selected rounds</h4>
+        <p>Hand-picked for being notable, not a representative sample. The odds are for the form the monster chose.</p>
+        <div class="batch__scroll" tabindex="0" role="region" aria-label="Selected rounds from the batch">
+          <table>
+            <thead><tr><th scope="col">Highlight</th><th scope="col">Player bot</th><th scope="col">Form</th><th scope="col">Odds</th><th scope="col">Bites on bot</th><th scope="col">Hits on monster</th><th scope="col">Length</th><th scope="col">Outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fastest bear to land a bite</th><td>Aggressive</td><td>Bear</td><td>77%</td><td>8</td><td>6</td><td>23 s</td><td>Drew blood</td></tr>
+              <tr><th scope="row">Reads the archer, never lands a bite</th><td>Archer</td><td>Wolf</td><td>74%</td><td>0</td><td>6</td><td>68 s</td><td>Beaten off</td></tr>
+              <tr><th scope="row">Long shot against the archer</th><td>Archer</td><td>Bear</td><td>28%</td><td>0</td><td>6</td><td>24 s</td><td>Beaten off</td></tr>
+              <tr><th scope="row">Disguise against a defender</th><td>Defensive</td><td>Human</td><td>51%</td><td>3</td><td>3</td><td>111 s</td><td>Drew blood</td></tr>
+              <tr><th scope="row">Caught changing, attacked as itself</th><td>Aggressive</td><td>Nightmare</td><td>12%*</td><td>10</td><td>6</td><td>28 s</td><td>Drew blood</td></tr>
+              <tr><th scope="row">Longest fight</th><td>Defensive</td><td>Nightmare</td><td>4%</td><td>1</td><td>1</td><td>119 s</td><td>Drew blood</td></tr>
+              <tr><th scope="row">Most bites in one round</th><td>Aggressive</td><td>Wolf</td><td>4%</td><td>13</td><td>6</td><td>24 s</td><td>Drew blood</td></tr>
+              <tr><th scope="row">Runner gets away untouched</th><td>Evasive</td><td>Human</td><td>30%</td><td>0</td><td>0</td><td>31 s</td><td>Bot got home</td></tr>
+              <tr><th scope="row">Never found an opening</th><td>Defensive</td><td>None</td><td>–</td><td>0</td><td>0</td><td>90 s</td><td>Could not get near</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>* The odds for the human disguise it chose. It was seen changing, so it attacked as the nightmare instead.</p>
       </div>
     </section>
 
