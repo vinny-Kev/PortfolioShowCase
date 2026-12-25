@@ -19,33 +19,7 @@
       "stack": ["Node.js", "Express 5", "PostgreSQL"],
       "links": [
         { "label": "Visit Website", "url": "https://bean.enterprises/" },
-        { "label": "Explore Pilot", "url": "https://pilot.bean.enterprises/operations" },
-        { "label": "See the patterns: reliable-ledger", "url": "https://github.com/vinny-Kev/reliable-ledger" }
-      ]
-    },
-    {
-      "label": "Open-Source / Highlight Reel",
-      "name": "Seedling",
-      "page": { "text": "Watch the highlight reel →", "url": "seedling.html" },
-      "organization": "Open-Source Project",
-      "role": "Maintainer",
-      "overview": "A multi-tenant inventory backend extracted from Bean, with a filtered Git history that keeps original authors and dates, then rebuilt to run on its own.",
-      "contribution": "Set the scope and engineering rules for extracting it from Bean into a standalone service: tenant permissions, a stock ledger with row locks and idempotency keys, per-environment database rules, and a CI merge gate.",
-      "highlight": "25 concurrent stock-outs against 10 units: exactly 10 succeed. Tested against real PostgreSQL.",
-      "status": "Complete / Open-Source",
-      "statusNote": "54 tests run in CI. Not deployed or load-tested; limitations are listed in the README.",
-      "capabilities": [
-        { "name": "Tenancy", "items": ["Membership-based authorization", "Composite foreign keys across tenant data"] },
-        { "name": "Consistency", "items": ["Row locks on stock changes", "Append-only movement ledger", "Idempotent retries"] },
-        { "name": "Delivery", "items": ["CI merge gate", "Protected branches", "Per-environment database rules"] }
-      ],
-      "stack": ["Node.js", "Express 5", "PostgreSQL", "node:test", "GitHub Actions"],
-      "repository": {
-        "text": "github.com/vinny-Kev/seedling",
-        "url": "https://github.com/vinny-Kev/seedling"
-      },
-      "links": [
-        { "label": "View on GitHub", "url": "https://github.com/vinny-Kev/seedling" }
+        { "label": "Explore Pilot", "url": "https://pilot.bean.enterprises/operations" }
       ]
     },
     {
@@ -70,81 +44,6 @@
       "links": [
         { "label": "Coming to Google Play Store soon", "url": "", "placeholderText": "Coming to Google Play Store soon" },
         { "label": "Visit Product Page", "url": "https://bean.enterprises/products/clementine/" }
-      ]
-    },
-    {
-      "theme": "tangerine",
-      "mark": "assets/tangerine-mark.svg",
-      "label": "Quantitative Trading / Software Engineering",
-      "name": "Tangerine",
-      "organization": "Independent project",
-      "role": "Creator & Engineer",
-      "overview": "An actively developed quantitative cryptocurrency trading platform exploring market-data infrastructure, systematic research, model evaluation, risk governance, and controlled execution. It treats research, evaluation, risk controls, and execution as one auditable system rather than a generic trading bot.",
-      "contribution": "Designing and building the platform end to end: backend services, a persistence layer with versioned migrations, a model-evaluation workflow, and a frontend for research and monitoring.",
-      "highlight": "One auditable pipeline from market data through model evaluation to risk-governed, controlled execution.",
-      "status": "In Development",
-      "statusNote": "Not a finished commercial product. The source code is private; a separate showcase site previews the interface and engineering scope.",
-      "capabilities": [
-        { "name": "Data", "items": ["Market-data ingestion", "Processing and validation", "Historical records and persistence"] },
-        { "name": "Research and models", "items": ["Quantitative research", "Model training and evaluation", "Forecasting infrastructure"] },
-        { "name": "Risk and execution", "items": ["Risk governance", "Controlled execution"] },
-        { "name": "Reliability", "items": ["Monitoring and safeguards", "Automated testing"] }
-      ],
-      "links": [
-        {
-          "label": "Explore Tangerine",
-          "url": "https://tangerine-showcase.vercel.app/overview"
-        }
-      ]
-    },
-    {
-      "label": "Open-Source Reference / Payment Correctness",
-      "name": "reliable-ledger",
-      "organization": "Open-Source Project",
-      "role": "Author",
-      "overview": "A reference payment ledger in Express 5 and PostgreSQL, built from scratch to show the correctness patterns behind my commercial work without exposing that work's code.",
-      "contribution": "Designed and implemented idempotent transfers with request hashing and response replay, ordered row locking, a double-entry ledger, an append-only audit log enforced by database triggers, and a transactional outbox worker. Documented each decision in an ADR.",
-      "highlight": "20 concurrent duplicate requests produce exactly one transfer, and 50 parallel withdrawals never overdraw. Both are tested against real PostgreSQL in CI.",
-      "status": "Complete / Open-Source",
-      "statusNote": "21 integration tests pass in CI on every push. Known limitations are listed in the README.",
-      "capabilities": [
-        { "name": "Idempotency", "items": ["Per-tenant Idempotency-Key", "Request hash with response replay", "Concurrent duplicates serialized by primary key"] },
-        { "name": "Transaction safety", "items": ["FOR UPDATE locks in fixed order", "No overdraft, no deadlock under concurrency", "CHECK (balance >= 0) backstop"] },
-        { "name": "Auditability", "items": ["Append-only audit log (UPDATE, DELETE, TRUNCATE rejected)", "Ledger invariant: balance = sum of entries"] },
-        { "name": "Delivery", "items": ["Transactional outbox", "SKIP LOCKED workers, exponential backoff, dead-letter"] }
-      ],
-      "stack": ["Node.js 22", "Express 5", "PostgreSQL 16", "node:test", "GitHub Actions"],
-      "repository": {
-        "text": "github.com/vinny-Kev/reliable-ledger",
-        "url": "https://github.com/vinny-Kev/reliable-ledger"
-      },
-      "links": [
-        { "label": "View on GitHub", "url": "https://github.com/vinny-Kev/reliable-ledger" }
-      ]
-    },
-    {
-      "label": "Developer Tooling / AI Agents",
-      "name": "claude-harness",
-      "organization": "Open-Source Project",
-      "role": "Author",
-      "overview": "A Claude Code plugin of skills, commands and hooks that keeps coding agents inside a project's declared architecture, hardens request/response paths, hands work between sessions, slices big tasks into gated milestones and produces evidence-based QA reports.",
-      "contribution": "Built all five planned phases: the architecture skill and style registry, the request/response hardening skill, the /switch context handoff with hooks, Project Dam for incremental milestones, and a QA report generator with redaction. Added a debug protocol and an always-on knowledge-placement rule, plus the CI validators and tests.",
-      "highlight": "CI validates every skill and spec, runs the unit tests, and diffs a generated QA report against a golden file on every push.",
-      "status": "Complete / Open-Source",
-      "statusNote": "All five phases done, plus the debug protocol and knowledge placement. Free (MIT).",
-      "capabilities": [
-        { "name": "Architecture & hardening", "items": ["Architecture skill and style registry", "Request/response hardening skill"] },
-        { "name": "Workflow", "items": ["/switch context handoff and hooks", "Project Dam gated milestones"] },
-        { "name": "Quality", "items": ["QA report generator (Markdown, optional .docx) with redaction", "Debug protocol: reproduce, isolate, fix with proof"] },
-        { "name": "Guardrails", "items": ["Knowledge-placement rule and guard", "Secret scan, validators and tests in CI"] }
-      ],
-      "stack": ["Claude Code plugins", "Python", "Shell", "GitHub Actions"],
-      "repository": {
-        "text": "github.com/vinny-Kev/claude-harness",
-        "url": "https://github.com/vinny-Kev/claude-harness"
-      },
-      "links": [
-        { "label": "View on GitHub", "url": "https://github.com/vinny-Kev/claude-harness" }
       ]
     },
     {
@@ -183,23 +82,22 @@
       ]
     },
     {
-      "theme": "cca",
-      "mark": "assets/slu-cca-mark.svg",
-      "label": "Web Application / University Project",
-      "name": "SLU CCA Ticketing System",
-      "organization": "Saint Louis University CCA",
-      "role": "Requirements Analyst & QA",
-      "overview": "A ticket management system for SLU CCA events, deployed on university servers.",
-      "contribution": "Main requirements analyst and QA: requirements gathering, stakeholder communication, and testing.",
-      "highlight": "Deployed on university servers, handling ticketing for SLU CCA events.",
-      "status": "Deployed",
-      "statusNote": "The production system runs on university servers and is not publicly accessible. The website link is a demo.",
+      "mark": "assets/flight-board-mark.svg",
+      "label": "Airport Systems / Internship",
+      "name": "Zeus FIDS",
+      "organization": "Global Transco ICT Solutions",
+      "role": "Software / IT Support Engineer Intern",
+      "overview": "A flight information display system that shows arrivals, departures, gate assignments, and boarding status on airport screens. It is a Global Transco product. I worked on the legacy system and its migration.",
+      "contribution": "Developed the OTP and Standard Flight Report modules with REST endpoints, MVC controllers, and data-access logic. Rebuilt the legacy OTP report generator using FPDF, within CAA documentation standards.",
+      "highlight": "Cut OTP report generation from about 5 minutes to under 1 second.",
+      "status": "Internship / Jan–Jun 2026",
+      "statusNote": "A company product, so the source code is private.",
       "capabilities": [
-        "Event ticket management"
+        { "name": "Reports", "items": ["OTP report module", "Standard Flight Report module", "Rebuilt PDF report generator"] },
+        { "name": "Backend", "items": ["REST endpoints", "MVC controllers", "Data-access logic"] }
       ],
-      "stack": ["Express", "Prisma", "React"],
       "links": [
-        { "label": "View Demo", "url": "https://slu-cca.vercel.app/login" }
+        { "label": "See the Product Page", "url": "https://www.globaltranscoict.com/brands/zeus" }
       ]
     }
   ]

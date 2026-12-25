@@ -528,12 +528,24 @@ h2 {
   --signal: #56b8dc;
 }
 
-.initiative-card--tangerine {
-  --signal: #ff7a2b;
+.side-tools {
+  padding: 32px 0 0;
 }
 
-.initiative-card--cca {
-  --signal: #f1b15e;
+.side-tools h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.side-tools p {
+  max-width: 65ch;
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.side-tools .text-link {
+  margin-right: 0.5em;
 }
 
 .initiative-card__header {
